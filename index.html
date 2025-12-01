@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dual Peer Chatboxes — Manual WebRTC Signaling (Simple)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Dual Peer Chatboxes — Simple P2P (Manual Signaling)</h1>
+      <p class="muted">No servers or accounts. Host creates an offer, share it with your peer (copy/paste). Peer pastes the offer and returns an answer. Paste the answer back into the host to connect.</p>
+    </header>
+
+    <section class="controls card">
+      <div class="row">
+        <div>
+          <button id="startHost" class="btn">Start Session (Host)</button>
+          <button id="joinPeer" class="btn alt">Join Session (Peer)</button>
+        </div>
+        <div class="small muted" id="connStatus">Disconnected</div>
+      </div>
+
+      <div id="hostArea" class="signalArea hidden">
+        <label>Host: Copy this <strong>Offer</strong> and send to peer</label>
+        <textarea id="hostOffer" readonly></textarea>
+        <div class="row">
+          <button id="copyOffer" class="btn">Copy Offer</button>
+          <button id="pasteAnswer" class="btn alt">Paste Answer & Connect</button>
+        </div>
+        <textarea id="hostAnswerInput" placeholder="Paste answer from peer here"></textarea>
+        <div class="small muted">After pasting the answer click <strong>Paste Answer & Connect</strong>.</div>
+      </div>
+
+      <div id="peerArea" class="signalArea hidden">
+        <label>Peer: Paste host's <strong>Offer</strong> here</label>
+        <textarea id="peerOfferInput" placeholder="Paste host offer"></textarea>
+        <div class="row">
+          <button id="createAnswer" class="btn">Create Answer</button>
+          <button id="copyAnswer" class="btn alt">Copy Answer</button>
+        </div>
+        <textarea id="peerAnswer" readonly placeholder="Answer will appear here"></textarea>
+        <div class="small muted">Copy the answer and send it back to the host. Connection completes when the host pastes it and clicks Connect.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="meta">
+          <div><strong>Chatbox A</strong><div class="small muted">Shared path: <code>/chatboxA</code></div></div>
+          <div><div class="small muted" id="lastA">—</div></div>
+        </div>
+        <textarea id="boxA" placeholder="Type here — edits will sync when connected (or store locally)"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button id="clearA" class="btn smallbtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="meta">
+          <div><strong>Chatbox B</strong><div class="small muted">Shared path: <code>/chatboxB</code></div></div>
+          <div><div class="small muted" id="lastB">—</div></div>
+        </div>
+        <textarea id="boxB" placeholder="Type here — edits will sync when connected (or store locally)"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button id="clearB" class="btn smallbtn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted small">This uses manual SDP copy/paste for signaling — no server. Works across different networks if STUN can negotiate (default public STUN used).</footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

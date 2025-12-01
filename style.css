@@ -1,0 +1,21 @@
+:root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa4b2}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#071022 0%, #07182b 100%);font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+.wrap{max-width:1100px;margin:28px auto;padding:20px;color:#e6eef6}
+h1{margin:0 0 6px;font-size:20px}
+.muted{color:var(--muted)}
+.card{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);min-height:160px}
+.controls{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+textarea{width:100%;min-height:180px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:inherit;padding:12px;border-radius:8px;resize:vertical;font-size:15px}
+.small{font-size:13px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center}
+.btn{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#07202a;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.smallbtn{padding:6px 8px;font-size:13px}
+.hidden{display:none}
+.signalArea textarea{height:90px}
+.signalArea .row{margin-top:8px}
+footer{margin-top:12px;font-size:13px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
